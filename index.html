@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LunovaDigital — High-Performing Digital Solutions</title>
+    <meta name="description"
+        content="LunovaDigital builds high-performing web, mobile, SaaS and AI products that turn visitors into customers.">
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
+
+    <!-- Lenis smooth scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="css/shared.css">
+
+    <style>
+        /* ---- Hero-specific styles ---- */
+        .ld-watermark {
+            font-size: 28rem;
+            font-weight: 900;
+            line-height: 0.8;
+            background: linear-gradient(180deg, rgba(100, 100, 100, 0.3) 0%, rgba(100, 100, 100, 0.1) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @media (max-width: 1024px) {
+            .ld-watermark {
+                font-size: 18rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .ld-watermark {
+                font-size: 12rem;
+            }
+        }
+
+        @keyframes scrollDown {
+            0% {
+                transform: translateY(-50%);
+            }
+
+            100% {
+                transform: translateY(0%);
+            }
+        }
+
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(0%);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        .scroll-down {
+            animation: scrollDown 24s linear infinite;
+        }
+
+        .scroll-up {
+            animation: scrollUp 28s linear infinite;
+        }
+
+        .scroll-down-slow {
+            animation: scrollDown 32s linear infinite;
+        }
+
+        .scroll-window:hover .scroll-down,
+        .scroll-window:hover .scroll-up,
+        .scroll-window:hover .scroll-down-slow {
+            animation-play-state: paused;
+        }
+
+        .fade-mask {
+            mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+        }
+
+        .underline-path {
+            stroke-dasharray: 300;
+            stroke-dashoffset: 300;
+            animation: drawLine 1.5s ease-out 0.8s forwards;
+        }
+
+        .underline-path-2 {
+            stroke-dasharray: 300;
+            stroke-dashoffset: 300;
+            animation: drawLine 1.5s ease-out 1.4s forwards;
+        }
+
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .cta-primary {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.5);
+        }
+
+        .word-reveal {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: wordIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes wordIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .proj-card {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .proj-card:hover {
+            transform: scale(1.04) rotate(-1deg);
+            z-index: 10;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .avatar {
+            border: 3px solid #f5f3ef;
+            transition: transform 0.3s;
+        }
+
+        .avatar:hover {
+            transform: translateY(-4px) scale(1.1);
+        }
+
+        .feat-item {
+            transition: all 0.3s ease;
+        }
+
+        .feat-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .feat-item:hover .feat-icon {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .feat-icon {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card-purple {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        }
+
+        .card-orange {
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+        }
+
+        .card-teal {
+            background: linear-gradient(135deg, #2dd4bf, #0d9488);
+        }
+
+        .card-pink {
+            background: linear-gradient(135deg, #f472b6, #db2777);
+        }
+
+        .card-dark {
+            background: linear-gradient(135deg, #1f2937, #111827);
+        }
+
+        .card-yellow {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+        }
+
+        .card-blue {
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+        }
+
+        .card-rose {
+            background: linear-gradient(135deg, #fb7185, #be123c);
+        }
+
+        .card-emerald {
+            background: linear-gradient(135deg, #34d399, #059669);
+        }
+
+        .card-indigo {
+            background: linear-gradient(135deg, #818cf8, #4338ca);
+        }
+
+        .noise::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+            opacity: 0.15;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        @keyframes arrowBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        @keyframes arrowBounceUp {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .arrow-down {
+            animation: arrowBounce 1.8s ease-in-out infinite;
+        }
+
+        .arrow-up {
+            animation: arrowBounceUp 1.8s ease-in-out infinite;
+        }
+
+        /* Scroll-driven hero gradient blob */
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .badge-glow {
+            position: relative;
+        }
+
+        .badge-glow::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899, #fb923c, #8b5cf6);
+            background-size: 300% 100%;
+            opacity: .3;
+            z-index: -1;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from {
+                background-position: 0% 0;
+            }
+
+            to {
+                background-position: 300% 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen relative">
+
+    <!-- CURSOR -->
+    <div class="cursor"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- HEADER PARTIAL SLOT -->
+    <div id="site-header"></div>
+
+    <!-- HERO -->
+    <main class="grid-bg relative overflow-hidden">
+
+        <!-- Decorative blobs (parallax) -->
+        <div class="hero-blob" style="top:80px;right:-160px;width:520px;height:520px;background:rgba(139,92,246,0.30);">
+        </div>
+        <div class="hero-blob"
+            style="bottom:80px;left:-140px;width:460px;height:460px;background:rgba(251,146,60,0.25);"></div>
+        <div class="hero-blob" style="top:50%;left:30%;width:340px;height:340px;background:rgba(45,212,191,0.18);">
+        </div>
+
+        <section class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-32 lg:pt-28 pb-10">
+
+            <!-- LD Watermark -->
+            <div class="absolute top-16 left-0 lg:left-10 ld-watermark select-none z-0" id="ldMark">LD</div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+
+                <!-- LEFT TEXT -->
+                <div class="relative">
+
+                    <!-- Badge -->
+                    <div class="badge-glow inline-flex items-center gap-2 bg-white/85 backdrop-blur border border-violet-200 rounded-full px-4 py-1.5 mb-6 shadow-sm"
+                        id="badge">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="absolute inline-flex h-full w-full rounded-full bg-violet-500 opacity-75 pulse-dot"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-violet-600"></span>
+                        </span>
+                        <span class="text-xs font-semibold text-gray-700">Available for new projects</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight text-gray-900"
+                        id="headline">
+                        <span class="word-reveal" style="animation-delay: 0.05s">High</span>
+                        <span class="word-reveal" style="animation-delay: 0.15s">performing</span>
+                        <span class="relative inline-block word-reveal" style="animation-delay: 0.25s">
+                            <span class="font-serif-i text-violet-600">web</span>
+                            <svg class="absolute -bottom-2 left-0 w-full" height="14" viewBox="0 0 200 14" fill="none">
+                                <path class="underline-path" d="M2 8 Q 50 2, 100 7 T 198 6" stroke="#8b5cf6"
+                                    stroke-width="3" stroke-linecap="round" fill="none" />
+                            </svg>
+                        </span>
+                        <span class="word-reveal" style="animation-delay: 0.35s">solutions</span>
+                        <span class="word-reveal" style="animation-delay: 0.45s">that</span>
+                        <span class="word-reveal" style="animation-delay: 0.55s">turn</span>
+                        <span class="relative inline-block word-reveal" style="animation-delay: 0.65s">
+                            <span class="font-serif-i text-violet-600">visitors</span>
+                            <svg class="absolute -bottom-2 left-0 w-full" height="14" viewBox="0 0 200 14" fill="none">
+                                <path class="underline-path" d="M2 8 Q 50 2, 100 7 T 198 6" stroke="#10b981"
+                                    stroke-width="3.5" stroke-linecap="round" fill="none" />
+                            </svg>
+                        </span>
+                        <span class="word-reveal" style="animation-delay: 0.75s">into</span>
+                        <span class="relative inline-block word-reveal" style="animation-delay: 0.85s">
+                            <span
+                                class="font-handwritten text-violet-600 text-6xl md:text-7xl lg:text-8xl">customers.</span>
+                            <svg class="absolute -bottom-3 left-0 w-full" height="16" viewBox="0 0 300 16" fill="none">
+                                <path class="underline-path-2" d="M2 10 Q 75 2, 150 8 T 298 6" stroke="#fb923c"
+                                    stroke-width="3.5" stroke-linecap="round" fill="none" />
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <!-- Subtext -->
+                    <p class="mt-8 text-lg text-gray-600 max-w-md leading-relaxed word-reveal"
+                        style="animation-delay: 1s">
+                        We design &amp; build conversion-focused digital experiences for ambitious brands ready to scale
+                        — from a single landing page to a full SaaS platform.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="mt-6 flex flex-wrap items-center gap-4 word-reveal" style="animation-delay: 1.1s">
+                        <a href="service.html" data-page-link
+                            class="cta-primary bg-violet-600 text-white px-7 py-3.5 rounded-full font-semibold flex items-center gap-2 shadow-lg shadow-violet-500/30">
+                            Explore Services
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                        <a href="service.html?s=portfolio" data-page-link
+                            class="px-7 py-3.5 rounded-full font-semibold text-gray-900 border-2 border-gray-900 hover:bg-gray-900 hover:text-white transition flex items-center gap-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                            View Work
+                        </a>
+                    </div>
+
+                    <!-- Social proof -->
+                    <div class="mt-6 flex items-center gap-4 word-reveal" style="animation-delay: 1.25s">
+                        <div class="flex -space-x-3">
+                            <div
+                                class="avatar w-11 h-11 rounded-full bg-gradient-to-br from-violet-400 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+                                AK</div>
+                            <div
+                                class="avatar w-11 h-11 rounded-full bg-gradient-to-br from-orange-400 to-rose-500 flex items-center justify-center text-white font-bold text-sm">
+                                MJ</div>
+                            <div
+                                class="avatar w-11 h-11 rounded-full bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center text-white font-bold text-sm">
+                                SR</div>
+                            <div
+                                class="avatar w-11 h-11 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-white font-bold text-sm">
+                                +</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1 text-amber-500">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-700 font-medium">500+ happy clients worldwide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SCROLL WINDOW -->
+                <div class="relative">
+                    <div class="scroll-window relative h-[560px] rounded-2xl glass border border-white/60 shadow-2xl shadow-violet-200/50 p-5 overflow-hidden noise"
+                        id="scrollWindow">
+
+                        <!-- Window header dots -->
+                        <div class="absolute top-4 left-5 flex gap-1.5 z-20">
+                            <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+                        </div>
+                        <div class="absolute top-3 right-5 text-[10px] font-mono text-gray-500 z-20">lunova.live</div>
+
+                        <div class="grid grid-cols-3 gap-3 h-full pt-6 fade-mask">
+
+                            <!-- Column 1 - Down -->
+                            <div class="relative overflow-hidden">
+                                <div class="scroll-down flex flex-col gap-3">
+                                    <div
+                                        class="proj-card card-purple rounded-2xl p-4 h-44 flex flex-col justify-between text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">DASHBOARD</div>
+                                        <div>
+                                            <div class="text-2xl font-bold">$48.2K</div>
+                                            <div class="text-[10px] opacity-80">Revenue ↑ 24%</div>
+                                            <div class="mt-2 flex gap-1 items-end h-8">
+                                                <div class="w-1.5 bg-white/40 rounded h-3"></div>
+                                                <div class="w-1.5 bg-white/60 rounded h-5"></div>
+                                                <div class="w-1.5 bg-white/40 rounded h-2"></div>
+                                                <div class="w-1.5 bg-white/80 rounded h-7"></div>
+                                                <div class="w-1.5 bg-white/60 rounded h-4"></div>
+                                                <div class="w-1.5 bg-white rounded h-8"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-yellow rounded-2xl p-4 h-32 text-white shadow-lg">
+                                        <div class="text-xs font-bold opacity-90">BRAND IDENTITY</div>
+                                        <div class="mt-2 text-3xl font-black">Aura.</div>
+                                        <div class="text-[10px] opacity-80 mt-1">Logo system 2025</div>
+                                    </div>
+                                    <div
+                                        class="proj-card card-dark rounded-2xl p-4 h-40 text-white shadow-lg flex flex-col justify-between">
+                                        <div class="flex justify-between items-start">
+                                            <div class="text-[10px] font-mono opacity-60">ANALYTICS</div>
+                                            <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                                        </div>
+                                        <div>
+                                            <div class="text-2xl font-bold">12.4K</div>
+                                            <div class="text-[10px] opacity-60">Active users</div>
+                                            <svg class="mt-2 w-full h-6" viewBox="0 0 100 24" fill="none">
+                                                <path d="M0 18 Q 20 8, 40 12 T 80 6 L 100 4" stroke="#34d399"
+                                                    stroke-width="2" fill="none" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-rose rounded-2xl p-4 h-36 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">E-COMMERCE</div>
+                                        <div class="mt-3 text-lg font-bold leading-tight">Bloom Shop redesign</div>
+                                        <div class="mt-2 text-[10px] opacity-80">+180% conversion</div>
+                                    </div>
+                                    <!-- duplicate for seamless loop -->
+                                    <div
+                                        class="proj-card card-purple rounded-2xl p-4 h-44 flex flex-col justify-between text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">DASHBOARD</div>
+                                        <div>
+                                            <div class="text-2xl font-bold">$48.2K</div>
+                                            <div class="text-[10px] opacity-80">Revenue ↑ 24%</div>
+                                            <div class="mt-2 flex gap-1 items-end h-8">
+                                                <div class="w-1.5 bg-white/40 rounded h-3"></div>
+                                                <div class="w-1.5 bg-white/60 rounded h-5"></div>
+                                                <div class="w-1.5 bg-white/40 rounded h-2"></div>
+                                                <div class="w-1.5 bg-white/80 rounded h-7"></div>
+                                                <div class="w-1.5 bg-white/60 rounded h-4"></div>
+                                                <div class="w-1.5 bg-white rounded h-8"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-yellow rounded-2xl p-4 h-32 text-white shadow-lg">
+                                        <div class="text-xs font-bold opacity-90">BRAND IDENTITY</div>
+                                        <div class="mt-2 text-3xl font-black">Aura.</div>
+                                        <div class="text-[10px] opacity-80 mt-1">Logo system 2025</div>
+                                    </div>
+                                    <div
+                                        class="proj-card card-dark rounded-2xl p-4 h-40 text-white shadow-lg flex flex-col justify-between">
+                                        <div class="flex justify-between items-start">
+                                            <div class="text-[10px] font-mono opacity-60">ANALYTICS</div>
+                                            <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                                        </div>
+                                        <div>
+                                            <div class="text-2xl font-bold">12.4K</div>
+                                            <div class="text-[10px] opacity-60">Active users</div>
+                                            <svg class="mt-2 w-full h-6" viewBox="0 0 100 24" fill="none">
+                                                <path d="M0 18 Q 20 8, 40 12 T 80 6 L 100 4" stroke="#34d399"
+                                                    stroke-width="2" fill="none" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-rose rounded-2xl p-4 h-36 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">E-COMMERCE</div>
+                                        <div class="mt-3 text-lg font-bold leading-tight">Bloom Shop redesign</div>
+                                        <div class="mt-2 text-[10px] opacity-80">+180% conversion</div>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 arrow-down opacity-60">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6"
+                                        stroke-width="2.5">
+                                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Column 2 - Up -->
+                            <div class="relative overflow-hidden mt-6">
+                                <div class="scroll-up flex flex-col gap-3">
+                                    <div class="proj-card card-orange rounded-2xl p-4 h-40 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">CAMPAIGN</div>
+                                        <div class="mt-3 text-2xl font-black leading-tight">Summer Vibes 2025</div>
+                                        <div class="mt-3 flex gap-1.5">
+                                            <div class="px-2 py-0.5 bg-white/20 rounded-full text-[9px]">Social</div>
+                                            <div class="px-2 py-0.5 bg-white/20 rounded-full text-[9px]">Print</div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-dark rounded-2xl p-4 h-36 text-white shadow-lg">
+                                        <div class="flex items-center gap-2">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-gradient-to-br from-violet-400 to-pink-500">
+                                            </div>
+                                            <div>
+                                                <div class="text-xs font-bold">Olivia.app</div>
+                                                <div class="text-[9px] opacity-60">Mobile UX</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3 bg-white/5 rounded-lg p-2">
+                                            <div class="h-1.5 bg-white/20 rounded w-full mb-1"></div>
+                                            <div class="h-1.5 bg-white/20 rounded w-3/4 mb-1"></div>
+                                            <div class="h-1.5 bg-violet-400 rounded w-1/2"></div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="proj-card card-teal rounded-2xl p-4 h-44 text-white shadow-lg flex flex-col justify-between">
+                                        <div class="text-[10px] font-mono opacity-80">SAAS PLATFORM</div>
+                                        <div>
+                                            <div class="text-3xl font-black">Flowly</div>
+                                            <div class="text-[10px] opacity-80 mt-1">Workflow automation</div>
+                                            <div class="mt-3 grid grid-cols-3 gap-1">
+                                                <div class="h-8 bg-white/20 rounded"></div>
+                                                <div class="h-8 bg-white/30 rounded"></div>
+                                                <div class="h-8 bg-white/40 rounded"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-blue rounded-2xl p-4 h-32 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">FINTECH</div>
+                                        <div class="text-xl font-bold mt-2">Vault Wallet</div>
+                                        <div class="text-[10px] opacity-80">Secure payments</div>
+                                    </div>
+                                    <!-- duplicate -->
+                                    <div class="proj-card card-orange rounded-2xl p-4 h-40 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">CAMPAIGN</div>
+                                        <div class="mt-3 text-2xl font-black leading-tight">Summer Vibes 2025</div>
+                                        <div class="mt-3 flex gap-1.5">
+                                            <div class="px-2 py-0.5 bg-white/20 rounded-full text-[9px]">Social</div>
+                                            <div class="px-2 py-0.5 bg-white/20 rounded-full text-[9px]">Print</div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-dark rounded-2xl p-4 h-36 text-white shadow-lg">
+                                        <div class="flex items-center gap-2">
+                                            <div
+                                                class="w-7 h-7 rounded-full bg-gradient-to-br from-violet-400 to-pink-500">
+                                            </div>
+                                            <div>
+                                                <div class="text-xs font-bold">Olivia.app</div>
+                                                <div class="text-[9px] opacity-60">Mobile UX</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3 bg-white/5 rounded-lg p-2">
+                                            <div class="h-1.5 bg-white/20 rounded w-full mb-1"></div>
+                                            <div class="h-1.5 bg-white/20 rounded w-3/4 mb-1"></div>
+                                            <div class="h-1.5 bg-violet-400 rounded w-1/2"></div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="proj-card card-teal rounded-2xl p-4 h-44 text-white shadow-lg flex flex-col justify-between">
+                                        <div class="text-[10px] font-mono opacity-80">SAAS PLATFORM</div>
+                                        <div>
+                                            <div class="text-3xl font-black">Flowly</div>
+                                            <div class="text-[10px] opacity-80 mt-1">Workflow automation</div>
+                                            <div class="mt-3 grid grid-cols-3 gap-1">
+                                                <div class="h-8 bg-white/20 rounded"></div>
+                                                <div class="h-8 bg-white/30 rounded"></div>
+                                                <div class="h-8 bg-white/40 rounded"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-blue rounded-2xl p-4 h-32 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">FINTECH</div>
+                                        <div class="text-xl font-bold mt-2">Vault Wallet</div>
+                                        <div class="text-[10px] opacity-80">Secure payments</div>
+                                    </div>
+                                </div>
+                                <div class="absolute top-2 left-1/2 -translate-x-1/2 z-10 arrow-up opacity-60">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6"
+                                        stroke-width="2.5">
+                                        <path d="M12 19V5M5 12l7-7 7 7" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Column 3 - Down slow -->
+                            <div class="relative overflow-hidden">
+                                <div class="scroll-down-slow flex flex-col gap-3">
+                                    <div class="proj-card card-pink rounded-2xl p-4 h-36 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">MOBILE APP</div>
+                                        <div class="mt-3 text-2xl font-black">Pulse Fit</div>
+                                        <div class="text-[10px] opacity-80 mt-1">Health tracker</div>
+                                    </div>
+                                    <div
+                                        class="proj-card card-emerald rounded-2xl p-4 h-44 text-white shadow-lg flex flex-col justify-between">
+                                        <div class="text-[10px] font-mono opacity-80">LANDING PAGE</div>
+                                        <div>
+                                            <div class="text-2xl font-black">Verde Co.</div>
+                                            <div class="text-[10px] opacity-80 mt-1">Sustainable goods</div>
+                                            <div class="mt-3 flex items-center gap-2">
+                                                <div class="w-8 h-8 rounded-lg bg-white/20"></div>
+                                                <div class="w-8 h-8 rounded-lg bg-white/30"></div>
+                                                <div class="w-8 h-8 rounded-lg bg-white/40"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-dark rounded-2xl p-4 h-32 text-white shadow-lg">
+                                        <div class="flex justify-between items-center">
+                                            <div class="text-[10px] font-mono opacity-60">CRYPTO</div>
+                                            <div class="text-[10px] text-emerald-400 font-bold">+12.4%</div>
+                                        </div>
+                                        <div class="text-xl font-bold mt-2">$3,847.20</div>
+                                        <svg class="mt-1 w-full h-5" viewBox="0 0 100 20" fill="none">
+                                            <path d="M0 15 L20 12 L40 14 L60 6 L80 8 L100 2" stroke="#34d399"
+                                                stroke-width="1.5" fill="none" />
+                                        </svg>
+                                    </div>
+                                    <div class="proj-card card-indigo rounded-2xl p-4 h-40 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">PORTFOLIO</div>
+                                        <div class="mt-3 text-2xl font-black leading-tight">Studio Mira</div>
+                                        <div class="text-[10px] opacity-80 mt-1">Creative agency</div>
+                                        <div class="mt-3 grid grid-cols-2 gap-1">
+                                            <div class="h-6 bg-white/20 rounded"></div>
+                                            <div class="h-6 bg-white/30 rounded"></div>
+                                        </div>
+                                    </div>
+                                    <!-- duplicate -->
+                                    <div class="proj-card card-pink rounded-2xl p-4 h-36 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">MOBILE APP</div>
+                                        <div class="mt-3 text-2xl font-black">Pulse Fit</div>
+                                        <div class="text-[10px] opacity-80 mt-1">Health tracker</div>
+                                    </div>
+                                    <div
+                                        class="proj-card card-emerald rounded-2xl p-4 h-44 text-white shadow-lg flex flex-col justify-between">
+                                        <div class="text-[10px] font-mono opacity-80">LANDING PAGE</div>
+                                        <div>
+                                            <div class="text-2xl font-black">Verde Co.</div>
+                                            <div class="text-[10px] opacity-80 mt-1">Sustainable goods</div>
+                                            <div class="mt-3 flex items-center gap-2">
+                                                <div class="w-8 h-8 rounded-lg bg-white/20"></div>
+                                                <div class="w-8 h-8 rounded-lg bg-white/30"></div>
+                                                <div class="w-8 h-8 rounded-lg bg-white/40"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="proj-card card-dark rounded-2xl p-4 h-32 text-white shadow-lg">
+                                        <div class="flex justify-between items-center">
+                                            <div class="text-[10px] font-mono opacity-60">CRYPTO</div>
+                                            <div class="text-[10px] text-emerald-400 font-bold">+12.4%</div>
+                                        </div>
+                                        <div class="text-xl font-bold mt-2">$3,847.20</div>
+                                        <svg class="mt-1 w-full h-5" viewBox="0 0 100 20" fill="none">
+                                            <path d="M0 15 L20 12 L40 14 L60 6 L80 8 L100 2" stroke="#34d399"
+                                                stroke-width="1.5" fill="none" />
+                                        </svg>
+                                    </div>
+                                    <div class="proj-card card-indigo rounded-2xl p-4 h-40 text-white shadow-lg">
+                                        <div class="text-[10px] font-mono opacity-80">PORTFOLIO</div>
+                                        <div class="mt-3 text-2xl font-black leading-tight">Studio Mira</div>
+                                        <div class="text-[10px] opacity-80 mt-1">Creative agency</div>
+                                        <div class="mt-3 grid grid-cols-2 gap-1">
+                                            <div class="h-6 bg-white/20 rounded"></div>
+                                            <div class="h-6 bg-white/30 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 arrow-down opacity-60">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6"
+                                        stroke-width="2.5">
+                                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating tags -->
+                    <div
+                        class="absolute -top-4 -left-4 bg-white rounded-full px-4 py-2 shadow-xl flex items-center gap-2 float-anim border border-violet-100">
+                        <div class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></div>
+                        <span class="text-xs font-semibold text-gray-800">Live Projects</span>
+                    </div>
+
+                    <div class="absolute -bottom-4 -right-4 bg-violet-600 text-white rounded-2xl px-4 py-3 shadow-xl float-anim"
+                        style="animation-delay: -2s;">
+                        <div class="text-2xl font-black leading-none">98%</div>
+                        <div class="text-[10px] opacity-90">Success rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTTOM FEATURE BAR -->
+            <div class="mt-16 lg:mt-20 bg-white rounded-3xl shadow-xl border border-gray-100 p-6 lg:p-8"
+                id="featureBar">
+                <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+
+                    <div class="feat-item flex items-center gap-4 px-4 py-3 md:py-0 cursor-pointer">
+                        <div
+                            class="feat-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center flex-shrink-0">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#059669"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-lg font-black text-gray-900">100% Satisfaction</div>
+                            <div class="text-xs text-gray-500">Guaranteed quality work</div>
+                        </div>
+                    </div>
+
+                    <div class="feat-item flex items-center gap-4 px-4 py-3 md:py-0 md:pl-8 cursor-pointer">
+                        <div
+                            class="feat-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-100 to-violet-200 flex items-center justify-center flex-shrink-0">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-lg font-black text-gray-900">6 Months Service</div>
+                            <div class="text-xs text-gray-500">Free maintenance included</div>
+                        </div>
+                    </div>
+
+                    <div class="feat-item flex items-center gap-4 px-4 py-3 md:py-0 md:pl-8 cursor-pointer">
+                        <div
+                            class="feat-icon w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center flex-shrink-0">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ea580c"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-lg font-black text-gray-900">1 Year Security</div>
+                            <div class="text-xs text-gray-500">Full protection coverage</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <!-- FOOTER PARTIAL SLOT -->
+    <div id="site-footer"></div>
+
+    <!-- Services data and main shared logic -->
+    <script src="js/services-data.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Page-specific GSAP -->
+    <script>
+        document.addEventListener('lunova:ready', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Lenis smooth scroll
+            try {
+                const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+                function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+                requestAnimationFrame(raf);
+                lenis.on('scroll', ScrollTrigger.update);
+            } catch (e) { /* Lenis optional */ }
+
+            // Parallax LD watermark
+            gsap.to('#ldMark', {
+                y: -160, rotation: -3,
+                scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom top', scrub: 1 }
+            });
+
+            // Parallax blobs
+            gsap.utils.toArray('.hero-blob').forEach((b, i) => {
+                gsap.to(b, {
+                    y: (i + 1) * 80,
+                    x: (i % 2 === 0 ? 60 : -60),
+                    scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom top', scrub: 1.2 }
+                });
+            });
+
+            // Magnetic CTA
+            document.querySelectorAll('.cta-primary').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const r = btn.getBoundingClientRect();
+                    const x = e.clientX - r.left - r.width / 2;
+                    const y = e.clientY - r.top - r.height / 2;
+                    gsap.to(btn, { x: x * 0.25, y: y * 0.25, duration: 0.4, ease: 'power3.out' });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+                });
+            });
+
+            // Feature bar reveal
+            gsap.from('#featureBar', {
+                y: 60, opacity: 0, duration: 1, delay: 0.5, ease: 'power3.out',
+                scrollTrigger: { trigger: '#featureBar', start: 'top 90%' }
+            });
+
+            // Scroll window scale-in
+            gsap.from('#scrollWindow', {
+                scale: 0.92, opacity: 0, duration: 1.2, ease: 'power3.out'
+            });
+
+            // Mouse parallax on watermark
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 24;
+                gsap.to('#ldMark', { x, duration: 1.5, ease: 'power2.out', overwrite: 'auto' });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
